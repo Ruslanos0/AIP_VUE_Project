@@ -42,6 +42,18 @@
     <v-main>
       <router-view></router-view>
     </v-main>
+
+    <v-snackbar
+      v-model="errorVisible"
+      multi-line
+      :timeout="3000"
+      color="error"
+    >
+      {{ error }}
+      <template v-slot:actions>
+        <v-btn variant="text" @click="closeError">Close</v-btn>
+      </template>
+    </v-snackbar>
   </v-app>
 </template>
 
@@ -57,6 +69,24 @@ export default {
         { title: 'New ad', icon: 'mdi-note-plus-outline', url: '/new' },
         { title: 'My ads', icon: 'mdi-view-list-outline', url: '/list' }
       ]
+    }
+  },
+  computed: {
+    error () {
+      return this.$store.getters.error
+    },
+    errorVisible: {
+      get () {
+        return !!this.$store.getters.error
+      },
+      set (val) {
+        if (!val) this.$store.dispatch('clearError')
+      }
+    }
+  },
+  methods: {
+    closeError () {
+      this.$store.dispatch('clearError')
     }
   }
 }

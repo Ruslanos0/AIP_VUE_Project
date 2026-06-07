@@ -37,9 +37,15 @@ export default {
     }
   },
   actions: {
-    createAd ({ commit }, payload) {
+    async createAd ({ commit }, payload) {
+      commit('clearError')
+      commit('setLoading', true)
+
+      await new Promise(resolve => setTimeout(resolve, 2000))
+
       payload.id = Math.random().toString(36).substr(2, 9)
       commit('createAd', payload)
+      commit('setLoading', false)
     }
   },
   getters: {

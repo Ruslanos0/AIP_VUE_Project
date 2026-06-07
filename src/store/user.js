@@ -17,13 +17,18 @@ export default {
   },
   actions: {
     async registerUser ({ commit }, { email, password }) {
-      // Заглушка запроса (3 сек)
+      commit('clearError')
+      commit('setLoading', true)
+
       let isRequestOk = true
       await new Promise(resolve => setTimeout(resolve, 2000))
 
       if (isRequestOk) {
         commit('setUser', new User(Date.now().toString(), email, password))
+        commit('setLoading', false)
       } else {
+        commit('setLoading', false)
+        commit('setError', 'Ошибка регистрации')
         throw new Error('Ошибка регистрации')
       }
     }
