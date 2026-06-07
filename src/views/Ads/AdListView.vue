@@ -36,17 +36,9 @@
 
 <script>
 export default {
-  data () {
-    return {
-      myAds: [
-        {
-          title: 'First',
-          desc: 'First Desc — отличный товар в хорошем состоянии, почти не использовался.',
-          promo: true,
-          src: 'https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg',
-          id: '1'
-        }
-      ]
+  computed: {
+    myAds () {
+      return this.$store.getters.myAds
     }
   }
 }

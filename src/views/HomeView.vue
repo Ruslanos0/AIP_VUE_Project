@@ -50,43 +50,12 @@
 
 <script>
 export default {
-  data () {
-    return {
-      ads: [
-        {
-          title: 'First',
-          desc: 'First Desc — отличный товар в хорошем состоянии, почти не использовался.',
-          promo: true,
-          src: 'https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg',
-          id: '1'
-        },
-        {
-          title: 'Second',
-          desc: 'Second Desc — продаётся по разумной цене, торг уместен.',
-          promo: true,
-          src: 'https://cdn.vuetifyjs.com/images/carousel/sky.jpg',
-          id: '2'
-        },
-        {
-          title: 'Third',
-          desc: 'Third Desc — срочная продажа, отдам в хорошие руки.',
-          promo: false,
-          src: 'https://cdn.vuetifyjs.com/images/carousel/bird.jpg',
-          id: '3'
-        },
-        {
-          title: 'Fourth',
-          desc: 'Fourth Desc — новый товар, в упаковке, гарантия производителя.',
-          promo: true,
-          src: 'https://cdn.vuetifyjs.com/images/carousel/planet.jpg',
-          id: '4'
-        }
-      ]
-    }
-  },
   computed: {
     promoAds () {
-      return this.ads.filter(ad => ad.promo)
+      return this.$store.getters.promoAds
+    },
+    ads () {
+      return this.$store.getters.ads
     }
   }
 }

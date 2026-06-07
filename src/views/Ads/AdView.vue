@@ -30,15 +30,9 @@
 <script>
 export default {
   props: ['id'],
-  data () {
-    return {
-      ad: {
-        title: 'First',
-        desc: 'First Desc — отличный товар в хорошем состоянии, почти не использовался.',
-        promo: true,
-        src: 'https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg',
-        id: '1'
-      }
+  computed: {
+    ad () {
+      return this.$store.getters.adById(this.id)
     }
   }
 }
