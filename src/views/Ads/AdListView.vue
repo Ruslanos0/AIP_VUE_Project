@@ -29,6 +29,9 @@
             </v-col>
           </v-row>
         </v-card>
+        <v-alert v-if="myAds.length === 0" type="info" variant="tonal" class="mt-4">
+          У вас пока нет объявлений. Создайте первое!
+        </v-alert>
       </v-col>
     </v-row>
   </v-container>

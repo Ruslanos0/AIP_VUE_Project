@@ -37,13 +37,15 @@ export default {
     }
   },
   actions: {
-    async createAd ({ commit }, payload) {
+    async createAd ({ commit, getters }, payload) {
       commit('clearError')
       commit('setLoading', true)
 
       await new Promise(resolve => setTimeout(resolve, 2000))
 
       payload.id = Math.random().toString(36).substr(2, 9)
+      payload.userId = getters.user != null ? getters.user.id : '1'
+      
       commit('createAd', payload)
       commit('setLoading', false)
     }
@@ -55,8 +57,9 @@ export default {
     promoAds (state) {
       return state.ads.filter(ad => ad.promo)
     },
-    myAds (state) {
-      return state.ads
+    myAds (state, getters) {
+      if (!getters.user) return []
+      return state.ads.filter(ad => ad.userId === getters.user.id)
     },
     adById (state) {
       return id => state.ads.find(ad => ad.id == id)
