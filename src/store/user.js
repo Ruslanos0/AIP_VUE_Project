@@ -47,11 +47,17 @@ export default {
         commit('setError', 'Ошибка логина или пароля')
         throw new Error('Ошибка логина или пароля')
       }
+    },
+    logoutUser ({ commit }) {
+      commit('setUser', null)
     }
   },
   getters: {
     user (state) {
       return state.user
+    },
+    isUserLoggedIn (state) {
+      return state.user !== null
     }
   }
 }
