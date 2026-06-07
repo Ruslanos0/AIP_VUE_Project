@@ -39,7 +39,7 @@
             <v-card-actions>
               <v-spacer></v-spacer>
               <v-btn variant="text" color="primary" :to="'/ad/' + ad.id">Open</v-btn>
-              <v-btn variant="elevated" color="success">Buy</v-btn>
+              <app-buy-modal :ad="ad"></app-buy-modal>
             </v-card-actions>
           </v-card>
         </v-col>
@@ -49,7 +49,12 @@
 </template>
 
 <script>
+import BuyModal from './Ads/BuyModal.vue'
+
 export default {
+  components: {
+    'app-buy-modal': BuyModal
+  },
   computed: {
     promoAds () {
       return this.$store.getters.promoAds
