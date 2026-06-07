@@ -34,6 +34,13 @@ export default {
   mutations: {
     createAd (state, payload) {
       state.ads.push(payload)
+    },
+    updateAd (state, { title, desc, id }) {
+      const ad = state.ads.find(a => a.id === id)
+      if (ad) {
+        ad.title = title
+        ad.desc = desc
+      }
     }
   },
   actions: {
@@ -47,6 +54,15 @@ export default {
       payload.userId = getters.user != null ? getters.user.id : '1'
       
       commit('createAd', payload)
+      commit('setLoading', false)
+    },
+    async updateAd ({ commit }, { title, desc, id }) {
+      commit('clearError')
+      commit('setLoading', true)
+
+      await new Promise(resolve => setTimeout(resolve, 1000))
+
+      commit('updateAd', { title, desc, id })
       commit('setLoading', false)
     }
   },
