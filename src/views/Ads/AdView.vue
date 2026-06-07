@@ -15,7 +15,7 @@
           <v-card-actions>
             <v-spacer></v-spacer>
             <edit-ad-modal :ad="ad" v-if="isOwner"></edit-ad-modal>
-            <v-btn color="success">Buy</v-btn>
+            <app-buy-modal :ad="ad"></app-buy-modal>
           </v-card-actions>
         </v-card>
 
@@ -29,11 +29,13 @@
 
 <script>
 import EditAdModal from './EditAdModal.vue'
+import BuyModal from './BuyModal.vue'
 
 export default {
   props: ['id'],
   components: {
-    'edit-ad-modal': EditAdModal
+    'edit-ad-modal': EditAdModal,
+    'app-buy-modal': BuyModal
   },
   computed: {
     ad () {

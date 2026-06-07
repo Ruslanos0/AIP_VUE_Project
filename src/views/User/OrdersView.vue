@@ -35,22 +35,17 @@
 
 <script>
 export default {
-  data () {
-    return {
-      orders: [
-        {
-          id: 'fd3',
-          name: 'Ivan',
-          phone: '8-900-123-45-67',
-          adId: '1',
-          done: false
-        }
-      ]
+  computed: {
+    orders () {
+      return this.$store.getters.orders
     }
   },
   methods: {
     markDone (order) {
-      order.done = !order.done
+      this.$store.dispatch('markOrderDone', order.id)
+        .then(() => {
+          order.done = true
+        })
     }
   }
 }
